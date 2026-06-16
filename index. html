@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TermuxHub - إبراهيم الشنوان</title>
+  <!-- المكتبات الأساسية للتصميم والأيقونات -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-zinc-950 text-white min-h-screen font-sans flex flex-col justify-between">
+  
+  <div>
+    <!-- الهيدر مع اسم المطور -->
+    <header class="border-b border-yellow-500/20 bg-zinc-900 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <h1 class="text-2xl md:text-3xl font-bold tracking-wider">
+            <span class="text-yellow-400">Termux</span>Hub
+          </h1>
+          <span class="text-xs border border-yellow-500/30 text-zinc-400 px-2 py-0.5 rounded-md hidden sm:inline">
+            بإشراف: إبراهيم الشنوان
+          </span>
+        </div>
+        <nav class="flex gap-6 text-sm">
+          <a href="#guide" class="hover:text-yellow-400 transition">شرح البوت</a>
+          <a href="#tools" class="hover:text-yellow-400 transition">الأدوات</a>
+          <a href="#generator" class="hover:text-yellow-400 transition">لوحة التفعيل</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="max-w-7xl mx-auto px-4 py-16 text-center">
+      <h2 class="text-5xl md:text-6xl font-bold mb-6">
+        مستودع أدوات <span class="text-yellow-400">تيرمكس</span> الذكي
+      </h2>
+      <p class="text-xl text-zinc-400 mb-4">تعلم، حمل أدواتك، واربطها ببوت التليجرام الخاص بك بضغط زر واحدة.</p>
+    </section>
+
+    <!-- 1. قسم الشرح والتعليم -->
+    <section id="guide" class="max-w-4xl mx-auto px-4 py-10">
+      <div class="bg-zinc-900 border border-yellow-500/10 rounded-xl p-6 shadow-xl">
+        <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap"></i> أولاً: كيف تصنع بوت تليجرام؟
+        </h3>
+        <div class="space-y-4 text-zinc-300">
+          <div class="flex gap-4 items-start">
+            <span class="bg-yellow-400 text-black font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">١</span>
+            <p>اذهب إلى تطبيق التليجرام وابحث عن الحساب الرسمي لـ <a href="https://t.me/BotFather" target="_blank" class="text-yellow-400 underline">@BotFather</a>.</p>
+          </div>
+          <div class="flex gap-4 items-start">
+            <span class="bg-yellow-400 text-black font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">٢</span>
+            <p>أرسل أمر <code class="bg-zinc-800 text-yellow-400 px-2 py-0.5 rounded font-mono">/newbot</code> ثم اختر اسماً ومعرفاً (Username) ينتهي بـ Bot لبوتك.</p>
+          </div>
+          <div class="flex gap-4 items-start">
+            <span class="bg-yellow-400 text-black font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">٣</span>
+            <p>قم بنسخ **الـ Token** الذي سيمنحك إياه الـ BotFather وحافظ عليه سرياً.</p>
+          </div>
+          <div class="flex gap-4 items-start">
+            <span class="bg-yellow-400 text-black font-bold rounded-full w-6 h-6 flex items-center justify-center shrink-0">٤</span>
+            <p>للحصول على ايدي حسابك، ابحث عن بوت <a href="https://t.me/userinfobot" target="_blank" class="text-yellow-400 underline">@userinfobot</a> واضغط Start وانسخ رقم الـ ID.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم الأدوات -->
+    <section id="tools" class="max-w-4xl mx-auto px-4 py-10">
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-box-open"></i> ثانياً: اختر الأداة المراد تفعيلها
+      </h3>
+      <div id="tools-container" class="grid md:grid-cols-2 gap-6">
+        <!-- يتم بناء الأدوات هنا تلقائياً بواسطة الجافا سكريبت بالأسفل -->
+      </div>
+    </section>
+
+    <!-- 3. لوحة توليد الكود التلقائي للمستخدم -->
+    <section id="generator" class="max-w-4xl mx-auto px-4 py-10 pb-20">
+      <div class="bg-zinc-900 border border-yellow-500/10 rounded-xl p-6 shadow-xl">
+        <h3 class="text-2xl font-bold text-yellow-400 mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i> ثالثاً: لوحة ربط التيرمكس بالبوت
+        </h3>
+        <p class="text-zinc-400 text-sm mb-6">الأداة المحددة حالياً: <span id="selected-tool-name" class="text-yellow-400 font-bold">يرجى اختيار أداة من الأعلى أولاً</span></p>
+        
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-zinc-400 mb-2">توكن البوت (Bot Token)</label>
+            <input type="text" id="bot-token" placeholder="أدخل التوكن هنا..." class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm font-mono text-yellow-400 focus:outline-none focus:border-yellow-400">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-zinc-400 mb-2">معرف الحساب (Telegram ID)</label>
+            <input type="text" id="bot-id" placeholder="أدخل الآيدي المكون من أرقام..." class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm font-mono text-yellow-400 focus:outline-none focus:border-yellow-400">
+          </div>
+        </div>
+
+        <button onclick="generateTermuxCode()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-yellow-400 font-bold py-3 rounded-lg transition border border-yellow-400/20 mb-6">
+          توليد كود تشغيل التيرمكس 🚀
+        </button>
+
+        <!-- النتيجة الحية للمستخدم -->
+        <div id="output-box" class="hidden">
+          <label class="block text-sm font-medium text-zinc-400 mb-2">انسخ هذا الكود بالكامل وضعه داخل تطبيق تيرمكس (Termux):</label>
+          <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-4 relative font-mono text-xs text-green-400 overflow-x-auto">
+            <pre id="code-result"></pre>
+          </div>
+          <p class="text-xs text-zinc-500 mt-2">💡 بمجرد لصق هذا الأمر في تيرمكس، سيقوم السكربت بتحميل الأداة، وحفظ التوكن والآيدي الخاص بك، وتشغيل البوت تلقائياً!</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- فوتر الموقع (حقوق المطور إبراهيم) -->
+  <footer class="border-t border-yellow-500/10 bg-zinc-900/50 py-6 text-center text-sm text-zinc-500">
+    <p>جميع الحقوق محفوظة © ٢٠٢٦ | تطوير المهندس <span class="text-yellow-400 font-semibold">إبراهيم الشنوان</span></p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 🛠️ لوحة نشر الأدوات الخاصة بك (تستطيع إضافة أي أداة هنا مباشرة)
+    // =========================================================
+    const myTools = [
+      {
+        title: "أداة صيد يوزرات فخمة",
+        desc: "سكربت سريع ومطور لصيد وفحص اليوزرات المتاحة على منصات التواصل تلقائياً وبسرعة عالية.",
+        type: "Python",
+        file: "hunter.py",
+        icon: "fa-brands fa-telegram"
+      },
+      {
+        title: "سكربت سحب ومعلومات النظام",
+        desc: "سكربت يراقب موارد التيرمكس (المعالج والذاكرة) ويرسل لك إشعاراً على التليجرام إذا ارتفعت الحرارة.",
+        type: "Bash",
+        file: "sys_monitor.sh",
+        icon: "fa-solid fa-terminal"
+      }
+      // لإضافة أداة جديدة مستقبلاً، ضع فاصلة (,) ثم الصق بيانات الأداة الجديدة هنا
+    ];
+
+    // دالة عرض الأدوات تلقائياً في الواجهة
+    function displayTools() {
+      const container = document.getElementById('tools-container');
+      let htmlContent = "";
+
+      myTools.forEach((tool) => {
+        htmlContent += `
+          <div class="bg-zinc-900 border border-yellow-500/10 rounded-xl p-5 hover:border-yellow-400/30 transition flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="text-xs bg-yellow-400/10 text-yellow-400 px-2 py-1 rounded-full font-mono">${tool.type}</span>
+                <i class="${tool.icon} text-2xl text-zinc-600"></i>
+              </div>
+              <h4 class="text-xl font-bold mb-2">${tool.title}</h4>
+              <p class="text-zinc-400 text-sm mb-4">${tool.desc}</p>
+            </div>
+            <button onclick="selectTool('${tool.title}', '${tool.file}')" class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 rounded-lg transition text-sm">
+              تجهيز وتفعيل الأداة
+            </button>
+          </div>
+        `;
+      });
+
+      container.innerHTML = htmlContent;
+    }
+
+    let activeToolFile = "";
+
+    function selectTool(name, fileName) {
+      activeToolFile = fileName;
+      document.getElementById('selected-tool-name').innerText = name;
+      document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateTermuxCode() {
+      const token = document.getElementById('bot-token').value.trim();
+      const id = document.getElementById('bot-id').value.trim();
+      
+      if (!activeToolFile) {
+        alert("الرجاء اختيار الأداة المراد تفعيلها من الأعلى أولاً!");
+        return;
+      }
+      if (!token || !id) {
+        alert("الرجاء إدخال توكن البوت والآيدي لكي يتم الربط بنجاح!");
+        return;
+      }
+
+      // كود التيرمكس الذي سيظهر للمستخدم للتحميل التلقائي من مستودعك الخاص
+      // استبدل كلمة "abrahem5..." بمعرف حسابك الحقيقي ورابط مستودعك عند النشر النهائي
+      const termuxCommand = `pkg update && pkg install python wget -y && \\
+mkdir -p ~/termux_hub && cd ~/termux_hub && \\
+wget -O ${activeToolFile} "https://raw.githubusercontent.com/abrahem5/termux/main/${activeToolFile}" && \\
+echo "BOT_TOKEN='${token}'" > config.env && \\
+echo "TELEGRAM_ID='${id}'" >> config.env && \\
+python ${activeToolFile}`;
+
+      document.getElementById('code-result').innerText = termuxCommand;
+      document.getElementById('output-box').classList.remove('hidden');
+    }
+
+    // تشغيل العرض تلقائياً
+    displayTools();
+  </script>
+</body>
+</html>
